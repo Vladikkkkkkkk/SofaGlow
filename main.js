@@ -219,3 +219,22 @@ quoteForm.addEventListener('submit', async (e) => {
         submitBtn.disabled = false;
     }
 });
+
+const burgerMenu = document.getElementById('burger-menu');
+const mainNav = document.getElementById('main-nav');
+const headerActions = document.getElementById('header-actions');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+burgerMenu.addEventListener('click', () => {
+    burgerMenu.classList.toggle('active'); 
+    mainNav.classList.toggle('active');
+    headerActions.classList.toggle('active');
+});
+
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        burgerMenu.classList.remove('active'); 
+        mainNav.classList.remove('active');
+        headerActions.classList.remove('active');
+    });
+});
