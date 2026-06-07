@@ -158,7 +158,7 @@ function validateForm() {
 }
 
 const TELEGRAM_BOT_TOKEN = '8835751150:AAE1zH9xhPglnX_spDp5pdBy7a9J81rG3Q4';
-const TELEGRAM_CHAT_ID = '-5171640451';
+const TELEGRAM_CHAT_ID = '-1003984392849';
 
 
 
