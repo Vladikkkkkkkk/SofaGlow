@@ -24,12 +24,17 @@ export default {
         }
 
         const botToken = env.TELEGRAM_BOT_TOKEN;
-        const chatId = env.TELEGRAM_CHAT_ID;
+        const chatId = env.TELEGRAM_CHAT_ID || '-1003984392849';
 
         if (!botToken || !chatId) {
-          console.error('Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID environment variables');
+          console.error('Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID');
           return new Response(
-            JSON.stringify({ error: 'Server configuration error' }),
+            JSON.stringify({
+              error: 'Server configuration error',
+              missingToken: !botToken,
+              missingChatId: !chatId,
+              availableKeys: Object.keys(env || {})
+            }),
             { status: 500, headers: { 'Content-Type': 'application/json' } }
           );
         }
